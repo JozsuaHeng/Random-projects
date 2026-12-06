@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backdrop Calendar</title>
+  <meta name="description" content="Your Google Calendar as a live Mac desktop wallpaper. This page shows a demo with sample events.">
+  <link rel="stylesheet" href="calendar.css">
+  <!-- ical.js reads .ics calendar files (including repeating events). -->
+  <script src="https://cdn.jsdelivr.net/npm/ical.js@1.5.0/build/ical.min.js"></script>
+</head>
+<body>
+  <div id="wall">
+    <header id="top">
+      <div class="today-block">
+        <div id="todayLabel" class="today-label"></div>
+        <div id="rangeLabel" class="range-label"></div>
+        <div id="legend" class="legend"></div>
+      </div>
+      <div id="status" class="status"></div>
+    </header>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <main id="grid"></main>
+
+    <footer id="controls" class="controls" hidden>
+      <button id="prev" title="Earlier months" aria-label="Earlier months">&#8249;</button>
+      <button id="todayBtn">Today</button>
+      <button id="next" title="Later months" aria-label="Later months">&#8250;</button>
+      <span class="sep"></span>
+      <label for="monthsSlider">Months</label>
+      <input id="monthsSlider" type="range" min="1" max="12" step="1" value="3">
+      <output id="monthsOut">3</output>
+      <span class="sep"></span>
+      <label for="themeSel">Theme</label>
+      <select id="themeSel">
+        <option value="auto">Auto (light/dark)</option>
+        <option value="midnight">Midnight</option>
+        <option value="sunset">Sunset</option>
+        <option value="ocean">Ocean</option>
+        <option value="forest">Forest</option>
+        <option value="graphite">Graphite</option>
+        <option value="paper">Paper</option>
+        <option value="blush">Blush</option>
+      </select>
+      <span class="sep app-only"></span>
+      <button id="doneBtn" class="app-only primary">Done</button>
+    </footer>
+  </div>
+
+  <div id="pop" class="pop" hidden></div>
+  <input id="colorPick" type="color" aria-label="Calendar colour" tabindex="-1">
+
+  <script src="calendar.js"></script>
+</body>
+</html>

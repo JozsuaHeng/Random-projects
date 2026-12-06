@@ -2336,3 +2336,64 @@ body {
   border-color: #3987e5;
   box-shadow: 0 16px 30px -14px rgba(57, 135, 229, 0.4);
 }
+
+/* ---------- Backdrop: a tiny Mac desktop whose wallpaper is a calendar ---------- */
+.tile[data-theme="backdrop"] .art {
+  background:
+    radial-gradient(ellipse 90% 70% at 15% 10%, #3a1f5c, transparent 60%),
+    radial-gradient(ellipse 80% 80% at 95% 100%, #5a2236, transparent 60%),
+    #120f22;
+}
+.bd-menubar {
+  position: absolute; top: 0; left: 0; right: 0; height: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+  display: flex; align-items: center; gap: 6px; padding: 0 10px;
+}
+.bd-menubar i { width: 14px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.35); }
+.bd-menubar i:first-child { width: 7px; height: 7px; border-radius: 50%; }
+.bd-menubar b { margin-left: auto; width: 9px; height: 8px; border: 1.5px solid #ff8f93; border-top-width: 3px; border-radius: 2px; }
+.bd-months {
+  position: absolute; left: 8%; right: 8%; top: 26%; bottom: 26%;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 7%;
+}
+.bd-month {
+  position: relative;
+  border-radius: 7px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 14px / 100% calc((100% - 14px) / 5),
+    rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bd-month::before {
+  content: ""; position: absolute; top: 5px; left: 6px; width: 40%; height: 4px; border-radius: 2px;
+  background: rgba(255, 255, 255, 0.45);
+}
+.bd-now::before { background: #ff6b6f; }
+.bd-month em {
+  --c: #6c8cff;
+  position: absolute;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--c);
+  left: calc(10% + var(--x) * 12.5%);
+  top: calc(16px + var(--y) * ((100% - 18px) / 5));
+}
+.bd-slider {
+  position: absolute; left: 30%; right: 30%; bottom: 13%; height: 4px; border-radius: 2px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.bd-slider span {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 40%; border-radius: 2px; background: #ff6b6f;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bd-slider span::after {
+  content: ""; position: absolute; right: -5px; top: -3px; width: 10px; height: 10px; border-radius: 50%; background: #fff;
+}
+.tile[data-theme="backdrop"]:hover .bd-slider span { width: 85%; }
+.tile[data-theme="backdrop"]:hover .bd-month { transform: translateY(-2px); }
+.tile[data-theme="backdrop"] .go { color: #ffb3b5; }
+.tile[data-theme="backdrop"] { border-color: rgba(255, 107, 111, 0.2); }
+.tile[data-theme="backdrop"]:hover {
+  border-color: #ff6b6f;
+  box-shadow: 0 16px 30px -14px rgba(255, 107, 111, 0.4);
+}
