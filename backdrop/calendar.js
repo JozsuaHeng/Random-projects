@@ -366,7 +366,7 @@
       banner.innerHTML = 'These are <b>sample events</b>. To show your own Google Calendar: click the calendar icon in the menu bar → <b>Set Google Calendar link…</b>';
     } else if (!inApp) {
       banner.hidden = false;
-      banner.innerHTML = '<b>Backdrop</b> turns your Google Calendar into a live Mac wallpaper. This web preview uses sample events — drag the <b>Months</b> slider below.';
+      banner.innerHTML = '<b>Backdrop</b> turns your Google Calendar into a live Mac wallpaper. This web preview uses sample events — drag the <b>Months</b> slider below. <a href="guide.html">How to set it up on your Mac →</a>';
     } else {
       banner.hidden = true;
     }

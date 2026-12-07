@@ -164,6 +164,7 @@ body {
   font-size: 13px;
 }
 .banner b { color: var(--text); }
+.banner a { color: var(--text); font-weight: 600; text-underline-offset: 3px; margin-left: 4px; white-space: nowrap; }
 
 /* ---------- month grid ---------- */
 #grid {

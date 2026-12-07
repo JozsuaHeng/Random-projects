@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to set up Backdrop</title>
+  <meta name="description" content="Step-by-step guide: put your Google Calendar on your Mac desktop as a live wallpaper with Backdrop.">
+  <style>
+    /* Same "Midnight" colours as the Backdrop calendar itself. */
+    :root {
+      color-scheme: dark;
+      --bg-1: #0d1020; --bg-2: #1a1233; --bg-3: #0b1a24;
+      --card: rgba(255, 255, 255, 0.045); --card-edge: rgba(255, 255, 255, 0.09);
+      --text: #ecebf5; --muted: #a3a2bd; --faint: #6a6987;
+      --accent: #6c8cff; --today: #ff6b6f; --ok: #3fc59a; --warn: #f5a524;
+      --code-bg: rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 10% -10%, var(--bg-2), transparent 60%),
+        radial-gradient(900px 600px at 100% 30%, var(--bg-3), transparent 60%),
+        var(--bg-1);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 56px 22px 80px; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+    /* Header */
+    .eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+    h1 { font-size: clamp(34px, 6vw, 48px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -0.02em; }
+    .lede { font-size: 19px; color: var(--muted); margin: 0 0 22px; max-width: 36em; }
+    .lede b { color: var(--text); font-weight: 600; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+    .btn {
+      display: inline-block; padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      text-decoration: none; border: 1px solid var(--card-edge); background: var(--card); color: var(--text);
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #0d1020; }
+    .btn:hover { filter: brightness(1.12); }
+
+    /* Cards and sections */
+    .card { background: var(--card); border: 1px solid var(--card-edge); border-radius: 16px; padding: 20px 22px; margin: 0 0 18px; }
+    h2 { font-size: 24px; margin: 52px 0 14px; letter-spacing: -0.01em; }
+    h3 { font-size: 18px; margin: 0 0 8px; }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 12px; padding-left: 22px; }
+    li { margin: 4px 0; }
+    .muted { color: var(--muted); }
+    .small { font-size: 14px; }
+
+    /* Checklist of what you need */
+    .needs { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .needs li { padding-left: 28px; position: relative; margin: 0; }
+    .needs li::before { content: "✓"; position: absolute; left: 4px; color: var(--ok); font-weight: 700; }
+
+    /* Numbered steps */
+    .step { display: grid; grid-template-columns: 40px 1fr; gap: 14px; }
+    .num {
+      width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--accent); color: #0d1020; font-weight: 800; font-size: 15px; margin-top: 1px;
+    }
+    .step-body > :last-child { margin-bottom: 0; }
+
+    /* Keys and menu names */
+    kbd {
+      font: 600 13px/1 ui-monospace, "SF Mono", Menlo, monospace; padding: 3px 6px; border-radius: 6px;
+      border: 1px solid var(--card-edge); border-bottom-width: 2px; background: rgba(255,255,255,.06);
+    }
+    .menu { font-weight: 600; color: var(--text); background: rgba(108,140,255,.14); padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
+
+    /* Terminal command boxes with a copy button */
+    .cmd { position: relative; margin: 10px 0 14px; }
+    .cmd pre {
+      margin: 0; padding: 14px 16px; padding-right: 78px; overflow-x: auto; border-radius: 12px;
+      background: var(--code-bg); border: 1px solid var(--card-edge);
+      font: 13.5px/1.65 ui-monospace, "SF Mono", Menlo, monospace; color: #dcdcf0;
+    }
+    .copy {
+      position: absolute; top: 9px; right: 9px; font: 600 12px/1 system-ui, sans-serif; cursor: pointer;
+      padding: 7px 10px; border-radius: 8px; border: 1px solid var(--card-edge); background: rgba(255,255,255,.08); color: var(--text);
+    }
+    .copy:hover { background: rgba(255,255,255,.14); }
+    .copy.done { color: var(--ok); }
+
+    /* Callouts */
+    .note { border-left: 3px solid var(--accent); padding: 10px 14px; background: rgba(108,140,255,.07); border-radius: 0 10px 10px 0; margin: 12px 0; font-size: 15px; }
+    .note.warn { border-color: var(--warn); background: rgba(245,165,36,.08); }
+    .note > :last-child { margin-bottom: 0; }
+
+    /* Everyday-use table */
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--card-edge); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+    tr:last-child td { border-bottom: 0; }
+
+    /* Troubleshooting fold-outs */
+    details { background: var(--card); border: 1px solid var(--card-edge); border-radius: 12px; margin: 0 0 10px; }
+    summary { cursor: pointer; padding: 13px 16px; font-weight: 600; list-style: none; position: relative; padding-right: 40px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; position: absolute; right: 16px; top: 10px; font-size: 20px; color: var(--muted); }
+    details[open] summary::after { content: "–"; }
+    details .ans { padding: 0 16px 14px; color: var(--muted); font-size: 15px; }
+    details .ans b { color: var(--text); }
+
+    footer { margin-top: 56px; color: var(--faint); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <p class="eyebrow">Backdrop · setup guide</p>
+    <h1>Put your Google Calendar on your Mac's desktop</h1>
+    <p class="lede">Backdrop draws your calendar <b>behind your desktop icons</b>, like a wallpaper. It updates by itself within about a minute of any change in Google Calendar, and you choose how many months to show (1 to 12).</p>
+    <div class="links">
+      <a class="btn primary" href="./">See the demo first</a>
+      <a class="btn" href="#steps">Jump to the steps</a>
+      <a class="btn" href="https://github.com/JozsuaHeng/Random-projects/tree/main/backdrop">View the code</a>
+    </div>
+
+    <div class="card">
+      <h3>What you'll need</h3>
+      <ul class="needs">
+        <li>A Mac running <b>macOS 13 Ventura or newer</b> (Apple menu  → About This Mac).</li>
+        <li>A <b>Google Calendar</b> you can open on the web.</li>
+        <li>About <b>10 minutes</b>, plus a download of Apple's free developer tools if you don't have them yet.</li>
+        <li>No coding knowledge. You'll copy and paste a few lines into the <b>Terminal</b> app, and this guide shows you exactly which ones.</li>
+      </ul>
+    </div>
+
+    <p class="muted small">Why the copy-paste? Backdrop isn't in the App Store. Instead you download its code and your Mac turns it into an app ("builds" it). That takes one command, and macOS trusts an app you built yourself, so you won't get the "unidentified developer" warning.</p>
+
+    <h2 id="steps">Setting it up</h2>
+
+    <div class="card step">
+      <div class="num">1</div>
+      <div class="step-body">
+        <h3>Open Terminal</h3>
+        <p>Press <kbd>⌘</kbd> <kbd>Space</kbd>, type <b>Terminal</b> and press <kbd>Return</kbd>. A window with a text prompt opens. To run a command, paste it there and press <kbd>Return</kbd>.</p>
+      </div>
+    </div>
+
+    <div class="card step">
+      <div class="num">2</div>
+      <div class="step-body">
+        <h3>Install Apple's free developer tools</h3>
+        <p>Your Mac needs these to build apps. Paste this line:</p>
+        <div class="cmd"><pre>xcode-select --install</pre><button class="copy">Copy</button></div>
+        <p>A window pops up. Click <b>Install</b> and wait for it to finish. That can take several minutes.</p>
+        <p class="muted small">If Terminal says <i>"command line tools are already installed"</i>, you already have them. Go straight to step 3.</p>
+      </div>
+    </div>
+
+    <div class="card step">
+      <div class="num">3</div>
+      <div class="step-body">
+        <h3>Download and build Backdrop</h3>
+        <p>Paste all of this in one go. It downloads the code to your Downloads folder, builds the app, moves it into Applications and opens it:</p>
+        <div class="cmd"><pre>cd ~/Downloads
+git clone --depth 1 https://github.com/JozsuaHeng/Random-projects.git
+cd Random-projects/backdrop
+./build.sh
+mv build/Backdrop.app /Applications/
+open /Applications/Backdrop.app</pre><button class="copy">Copy</button></div>
+        <p>When it works, you'll see <i>"Built build/Backdrop.app"</i>, and a calendar shows up on your desktop with <b>sample events</b>.</p>
+        <div class="note">
+          <p>Backdrop has <b>no Dock icon</b>. It lives in the <b>menu bar</b> at the top right of the screen as a small <b>calendar icon</b>. Every setting is in that menu.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card step">
+      <div class="num">4</div>
+      <div class="step-body">
+        <h3>Copy your calendar's private link from Google</h3>
+        <p>To read your events, Backdrop uses a private link that Google gives each calendar. There's no Google sign-in to set up. You'll need a computer browser for this, because the Google Calendar phone app doesn't show the link.</p>
+        <ol>
+          <li>Open <a href="https://calendar.google.com" target="_blank" rel="noopener">calendar.google.com</a>.</li>
+          <li>Click the <b>⚙︎ gear</b> (top right), then <b>Settings</b>.</li>
+          <li>In the left column, under <b>Settings for my calendars</b>, click the calendar you want to show.</li>
+          <li>Click <b>Integrate calendar</b>.</li>
+          <li>Find <b>Secret address in iCal format</b> and click the copy icon next to it. The link ends in <code>.ics</code>.</li>
+        </ol>
+        <div class="note warn">
+          <p><b>Keep this link private.</b> Anyone who has it can read that calendar. Backdrop saves it in your Mac's <b>Keychain</b> (the same locked store that holds your passwords) and nowhere else. If you ever share it by mistake, use the <b>Reset</b> button on that same Google page to make a new one.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card step">
+      <div class="num">5</div>
+      <div class="step-body">
+        <h3>Paste the link into Backdrop</h3>
+        <p>Click the calendar icon in the menu bar → <span class="menu">Set Google Calendar link…</span>, paste the link and click <b>Save</b>.</p>
+        <p><b>Want more than one calendar?</b> Repeat step 4 for each one and paste every link on its <b>own line</b> in the same box. Each calendar gets its own colour.</p>
+        <p class="muted small">macOS may ask whether Backdrop can use something saved in your Keychain. Click <b>Always Allow</b>. That's Backdrop reading back the link you just saved.</p>
+      </div>
+    </div>
+
+    <div class="card step">
+      <div class="num">6</div>
+      <div class="step-body">
+        <h3>Start it automatically (optional)</h3>
+        <p>Menu bar icon → tick <span class="menu">Open at login</span>. Backdrop will then start whenever you turn your Mac on.</p>
+        <p class="muted small">You're done. You can delete the <b>Random-projects</b> folder from Downloads now if you like, because the app in Applications works without it.</p>
+      </div>
+    </div>
+
+    <h2>Using it every day</h2>
+    <p class="muted">Most of the time you won't need to touch it. The calendar sits behind everything and keeps itself up to date. Everything else is in the menu-bar icon:</p>
+    <div class="card" style="padding: 8px 12px;">
+      <table>
+        <tr><th>To…</th><th>Do this</th></tr>
+        <tr><td>Show more or fewer months</td><td>Drag the <b>Months shown</b> slider at the top of the menu</td></tr>
+        <tr><td>See your real wallpaper for a moment</td><td>Press <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>H</kbd> (Control + Option + H) in any app. Press it again to bring the calendar back. Or use <span class="menu">Hide calendar</span></td></tr>
+        <tr><td>Look ahead or back</td><td><span class="menu">◀ Earlier month</span> · <span class="menu">This month</span> · <span class="menu">Later month ▶</span></td></tr>
+        <tr><td>Click on days and events</td><td><span class="menu">Interact with calendar</span>. Clicking a day shows its events. Press <kbd>Esc</kbd>, click <b>Done</b>, or switch to another app to put the calendar back behind everything</td></tr>
+        <tr><td>Add an event</td><td><span class="menu">Add event in Google Calendar…</span>, or click a day in Interact mode → <b>+ Add event</b>. This opens Google Calendar in your browser, and the new event shows up on your desktop shortly after you save it</td></tr>
+        <tr><td>Change the look</td><td><span class="menu">Theme</span>: Auto (follows your Mac's light/dark mode), Midnight, Sunset, Ocean, Forest, Graphite, Paper or Blush</td></tr>
+        <tr><td>Change a calendar's colour</td><td>In Interact mode, click that calendar's coloured dot at the top and pick a colour</td></tr>
+        <tr><td>Start weeks on Monday</td><td>Tick <span class="menu">Week starts on Monday</span></td></tr>
+        <tr><td>Update right now</td><td><span class="menu">Refresh now</span></td></tr>
+      </table>
+    </div>
+    <p class="muted small">Backdrop only <b>reads</b> your calendar. It can't add, change or delete anything. That's why adding an event takes you to Google Calendar.</p>
+
+    <h2>Something not working?</h2>
+
+    <details>
+      <summary>I changed an event in Google Calendar but my desktop hasn't updated</summary>
+      <div class="ans"><p>Backdrop checks every minute, but <b>Google can take a few minutes</b> to update the private link after you make a change. That delay is on Google's side. Give it up to about 5 minutes, or try <b>Refresh now</b>. If you added the event using Backdrop's own <b>Add event</b> button, it checks every 15 seconds for the next 5 minutes, so the event usually appears faster.</p></div>
+    </details>
+
+    <details>
+      <summary>I still only see the sample events</summary>
+      <div class="ans"><p>Backdrop doesn't have a link yet, or the link didn't work. Open <b>Set Google Calendar link…</b> again and make sure the box contains the <b>Secret address in iCal format</b> (it starts with <code>https://calendar.google.com/</code> and ends in <code>.ics</code>). The <b>Public address</b> only works if you've made the calendar public, so use the secret one. Backdrop also needs an internet connection.</p></div>
+    </details>
+
+    <details>
+      <summary>I can't find "Secret address in iCal format" in Google's settings</summary>
+      <div class="ans"><p>Two common reasons. First, you might have clicked a calendar under <b>Settings for other calendars</b>. Pick one under <b>Settings for my calendars</b> instead. Second, on <b>work or school Google accounts</b> the administrator can turn this option off. If so, ask them, or use a personal Google account.</p></div>
+    </details>
+
+    <details>
+      <summary>Clicking on the calendar does nothing</summary>
+      <div class="ans"><p>That's on purpose. Normally the calendar sits behind your desktop icons so it never gets in the way. To click on days, turn on <b>Interact with calendar</b> from the menu-bar icon.</p></div>
+    </details>
+
+    <details>
+      <summary>Terminal said "xcrun: error" or "git: command not found"</summary>
+      <div class="ans"><p>The developer tools from <b>step 2</b> aren't installed yet, or haven't finished installing. Run <code>xcode-select --install</code> again, let it finish, then paste step 3 again.</p></div>
+    </details>
+
+    <details>
+      <summary>Terminal said the "Random-projects" folder "already exists"</summary>
+      <div class="ans"><p>You downloaded it before. Delete the <b>Random-projects</b> folder from your Downloads folder (drag it to the Bin), then paste step 3 again. This also gets you the newest version.</p></div>
+    </details>
+
+    <details>
+      <summary>"Open at login" stopped working</summary>
+      <div class="ans"><p>The setting remembers where the app was when you ticked it. If you've moved <b>Backdrop.app</b> since then, untick <b>Open at login</b> and tick it again.</p></div>
+    </details>
+
+    <details>
+      <summary>How do I update to a newer version?</summary>
+      <div class="ans"><p>Quit Backdrop (menu-bar icon → <b>Quit Backdrop</b>), delete the old <b>Random-projects</b> folder from Downloads if it's still there, then run step 3 again. When it asks whether to replace the existing Backdrop in Applications, say yes. Your calendar link and settings are kept.</p></div>
+    </details>
+
+    <h2>Your privacy</h2>
+    <div class="card">
+      <ul>
+        <li>Your calendar link is stored only in your Mac's <b>Keychain</b>. It never goes to the developer or anyone else.</li>
+        <li>Backdrop talks to <b>Google</b> (to download your calendar) and to <b>jsDelivr</b>, a public code-hosting service it loads a calendar-reading tool from. Nothing else.</li>
+        <li>So the calendar still shows if you go offline, Backdrop keeps a copy of the last download on your Mac at <code>~/Library/Application Support/Backdrop/</code>.</li>
+        <li>No accounts, no tracking, no analytics. All the code is <a href="https://github.com/JozsuaHeng/Random-projects/tree/main/backdrop">public</a>.</li>
+      </ul>
+    </div>
+
+    <h2>Removing Backdrop</h2>
+    <div class="card">
+      <ol>
+        <li>Menu-bar icon → untick <b>Open at login</b>, then <b>Quit Backdrop</b>.</li>
+        <li>Drag <b>Backdrop</b> from Applications to the Bin.</li>
+        <li>Optional: also delete the saved link and the offline copy by pasting this into Terminal:</li>
+      </ol>
+      <div class="cmd"><pre>security delete-generic-password -s local.backdrop.calendar
+rm -rf ~/Library/Application\ Support/Backdrop</pre><button class="copy">Copy</button></div>
+    </div>
+
+    <footer>
+      Backdrop is a small hobby project from <a href="https://jozsuaheng.github.io/Random-projects/">The Quagmire</a>. It's free, it comes with no guarantees, and it isn't affiliated with Google.
+    </footer>
+  </div>
+
+  <script>
+    // "Copy" buttons: put the command next to the button on the clipboard.
+    document.querySelectorAll('.copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.previousElementSibling.textContent;
+        var done = function () { btn.textContent = 'Copied'; btn.classList.add('done');
+          setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1600); };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done);
+        else { // file:// fallback: select the text so ⌘C works
+          var r = document.createRange(); r.selectNodeContents(btn.previousElementSibling);
+          var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Press ⌘C';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

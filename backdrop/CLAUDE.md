@@ -50,6 +50,14 @@ change in Google Calendar, and a menu-bar slider picks how many months show
   (`ready`, `view`, `done`). Opened in a normal browser (e.g. GitHub Pages)
   it runs as a demo with sample events — that's what the Quagmire tile links to.
 
+- **Visitor guide (`guide.html`):** standalone how-to page for people
+  arriving from GitHub Pages (linked from the demo's banner). Visitors get
+  the app by cloning the repo and running `build.sh` (needs Xcode Command
+  Line Tools; a locally built app isn't quarantined, so no Gatekeeper
+  warning). It quotes menu-item labels and the hide shortcut verbatim from
+  `app/Backdrop.m`: **if you rename a menu item, change a setting, or move
+  where data is stored, update the guide too.**
+
 ## Build / run
 
 ```
